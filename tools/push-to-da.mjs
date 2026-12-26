@@ -57,7 +57,7 @@ for (const file of (await walk(dir)).filter((f) => f.endsWith('.html') || f.ends
   const res = await upload(daPath, join(dir, file), isJson ? 'application/json' : 'text/html');
   console.log(res.ok ? 'uploaded' : `FAILED ${res.status}`, daPath);
   if (res.ok && flags.includes('--preview')) {
-    const p = await fetch(`https://admin.hlx.page/preview/${org}/${site}/main/${slug === 'index' ? '' : slug}`, {
+    const p = await fetch(`https://admin.hlx.page/preview/${process.env.ADMIN_ORG || org}/${site}/main/${slug === 'index' ? '' : slug}`, {
       method: 'POST', headers: { 'x-auth-token': process.env.ADMIN_TOKEN || '' },
     });
     console.log(p.ok ? '  previewed' : `  preview FAILED ${p.status}`);
