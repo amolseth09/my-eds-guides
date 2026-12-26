@@ -3,4 +3,4 @@
 # account, the da.live org is your GitHub username. The AEM Code Sync bot reads this file once,
 # copies it into the site configuration, and after that the file can be deleted.
 mountpoints:
-  /: https://content.da.live/amolseth09/my-eds-guides/
+  /: https://content.da.live/amolseth09-eds/my-eds-guides/
